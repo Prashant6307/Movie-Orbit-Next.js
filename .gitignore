@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+
+# Build and cache
+/.turbo/
+/.cache/
+
+# Logs
+*.log
+
+# Editor and OS
+.idea/
+.DS_Store
+Thumbs.db
