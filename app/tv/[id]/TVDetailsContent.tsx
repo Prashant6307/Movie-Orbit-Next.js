@@ -18,6 +18,7 @@ import TrailerModal from "@/components/details/TrailerModal"
 import CommentsSection from "@/components/details/CommentsSection"
 import CastSection from "@/components/details/CastSection"
 import SimilarSection from "@/components/details/SimilarSection"
+import CollectionActions from "@/components/details/CollectionActions"
 
 interface TVDetails {
     id: number
@@ -268,6 +269,13 @@ export default function TVDetailsPage() {
                                 <Play size={18} />
                                 Watch Trailer
                             </button>
+
+                            <div className="mt-5">
+                                <CollectionActions
+                                    tmdbId={show.id}
+                                    mediaType="tv"
+                                />
+                            </div>
 
                             {/* Additional Information */}
                             <div className="mt-8 flex flex-wrap gap-6 text-sm">

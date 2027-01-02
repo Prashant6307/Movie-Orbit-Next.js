@@ -2,7 +2,7 @@ import prisma from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-export async function DELETE(req: Request, { params }: { params: Promise<{ favoriteId: string }> }) {
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         const { userId } = await auth()
 
@@ -10,8 +10,8 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ favor
             return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
         }
 
-        const { favoriteId } = await params
-        const favoriteIdNumber = Number(favoriteId)
+        const { id } = await params
+        const favoriteIdNumber = Number(id)
 
         if (!Number.isInteger(favoriteIdNumber) || favoriteIdNumber <= 0) {
             return NextResponse.json({ success: false, message: "Invalid Id" }, { status: 400 })

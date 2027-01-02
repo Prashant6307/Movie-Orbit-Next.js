@@ -9,6 +9,7 @@ import TrailerModal from "@/components/details/TrailerModal"
 import CastSection from "@/components/details/CastSection"
 import SimilarSection from "@/components/details/SimilarSection"
 import CommentsSection from "@/components/details/CommentsSection"
+import CollectionActions from "@/components/details/CollectionActions"
 
 interface MovieDetails {
     id: number
@@ -250,6 +251,13 @@ export default function MovieDetailsPage() {
                                 Watch Trailer
                             </button>
 
+                            <div className="mt-4">
+                            <CollectionActions
+                                tmdbId={movie.id}
+                                mediaType="movie"
+                            />
+                            </div>
+
                             {/* Additional Information */}
                             <div className="mt-8 flex flex-wrap gap-6 text-sm">
                                 <div>
@@ -271,7 +279,7 @@ export default function MovieDetailsPage() {
                     </div>
                 </div>
             </section>
-            <CastSection movieId={movie.id} mediaType="movie"/>
+            <CastSection movieId={movie.id} mediaType="movie" />
             <SimilarSection movieId={movie.id} />
             <CommentsSection movieId={movie.id} mediaType="movie" />
             <TrailerModal
