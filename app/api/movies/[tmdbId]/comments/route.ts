@@ -40,6 +40,7 @@ export async function GET(
 					select: {
 						username: true,
 						imageUrl: true,
+						clerkId: true,
 					},
 				},
 			},
@@ -115,16 +116,23 @@ export async function POST(req: Request, { params }: { params: Promise<{ tmdbId:
 			data: {
 				content: content.trim(),
 				tmdbId: movieId,
-				mediaType:mediaType,
-				userId:user.id,
+				mediaType: mediaType,
+				userId: user.id,
 			},
 
 		});
 
-		return NextResponse.json({ success: true, message: "Comment posted successfully",comment: comments }, { status: 201 })
+		return NextResponse.json({ success: true, message: "Comment posted successfully", comment: comments }, { status: 201 })
 
 	} catch (error) {
-		console.log("Error in posting comment", error);
-		return NextResponse.json({success:false , message:"Error in posting comment"},{status:500})
+		console.error("Fetch comments failed:", error);
+		console.dir(error, { depth: null });
+		return NextResponse.json(
+			{
+				success: false,
+				message: error instanceof Error ? error.message : "Unknown error",
+			},
+			{ status: 500 }
+		);
 	}
 }
